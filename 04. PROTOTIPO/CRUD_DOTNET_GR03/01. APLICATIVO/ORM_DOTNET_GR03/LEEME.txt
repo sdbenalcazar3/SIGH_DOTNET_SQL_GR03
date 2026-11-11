@@ -1,0 +1,15 @@
+ORM_DOTNET_GR03 - SIGH (ASP.NET MVC 5 + Entity Framework 6 + SQL Server)
+=======================================================================
+Requisitos: Visual Studio 2019/2022 con la carga "Desarrollo de ASP.NET y web",
+.NET Framework 4.7.2 y SQL Server (o SQL Server Express) con SSMS.
+
+1. En SSMS ejecutar database\01_sigh_gr3.sql (crea SIGH_GR3 y los datos de prueba).
+   Para el CRUD ejecutar tambien database\02_datos_crud.sql (si existe en esta carpeta).
+   database\03_login_gr03.sql es un respaldo: la aplicacion aplica esos pasos al arrancar.
+2. Abrir ORM_DOTNET_GR03.sln en Visual Studio.
+3. Revisar la cadena "SighContexto" en Web.config (Data Source=localhost o .\SQLEXPRESS).
+4. Compilar (Ctrl+Shift+B): Visual Studio restaura los paquetes NuGet de packages.config.
+   Si no lo hace: clic derecho en la solucion > Restaurar paquetes NuGet.
+5. Ejecutar con F5 (IIS Express). La aplicacion abre http://localhost:8090/login
+6. Usuarios de prueba (clave Sigh2026): demo.sigh (perfil ADM, opcion DEP) y luis.mora (perfil ENF).
+   Los mensajes de inicio y el enlace de recuperacion de clave aparecen en la ventana Salida (Depurar).

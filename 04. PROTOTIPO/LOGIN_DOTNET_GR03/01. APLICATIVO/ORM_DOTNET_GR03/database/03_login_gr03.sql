@@ -1,0 +1,64 @@
+-- =====================================================================
+-- LOGIN_DOTNET_MONSTER_GR03 - Ajustes de SIGH_GR3 para el inicio de sesion
+-- La aplicacion ejecuta estos mismos pasos al arrancar (DatosInicialesConfig).
+-- El script queda como respaldo para aplicarlo manualmente desde SQL Server Management Studio,
+-- por ejemplo sobre una base creada con el DDL completo SIGH_GR3_DDL_SQLServer.sql.
+-- =====================================================================
+USE SIGH_GR3;
+GO
+
+-- 1. Tabla para los enlaces de recuperacion de clave
+IF OBJECT_ID(N'dbo.SETOK_RECUPE', N'U') IS NULL
+CREATE TABLE dbo.SETOK_RECUPE (
+    SETOK_CODIGO BIGINT IDENTITY(1,1) NOT NULL,
+    SETOK_TOKEN  VARCHAR(64) NOT NULL,
+    SETOK_FECCRE DATETIME2   NOT NULL,
+    SETOK_EXPIRA DATETIME2   NOT NULL,
+    SETOK_USADO  BIT         NOT NULL CONSTRAINT DF_SETOK_USADO DEFAULT 0,
+    SEUSU_CODIGO CHAR(6)     NOT NULL,
+    CONSTRAINT PK_SETOK PRIMARY KEY CLUSTERED (SETOK_CODIGO),
+    CONSTRAINT AK_SETOK_TOKEN UNIQUE NONCLUSTERED (SETOK_TOKEN),
+    CONSTRAINT FK_SETOK_SEUSU FOREIGN KEY (SEUSU_CODIGO) REFERENCES dbo.SEUSU_USUARI (SEUSU_CODIGO)
+);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_SETOK_SEUSU' AND object_id = OBJECT_ID(N'dbo.SETOK_RECUPE'))
+    CREATE NONCLUSTERED INDEX IX_SETOK_SEUSU ON dbo.SETOK_RECUPE (SEUSU_CODIGO);
+GO
+
+-- 2. Clave inicial "Sigh2026" (SHA-256 en hexadecimal) para los usuarios sin un hash valido
+UPDATE dbo.SEUSU_USUARI
+SET SEUSU_HASHCL = LOWER(CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'Sigh2026'), 2)),
+    SEUSU_INTFAL = 0,
+    SEUSU_BLOHAS = NULL,
+    SEUSU_FECMOD = SYSDATETIME()
+WHERE LEN(SEUSU_HASHCL) <> 64 OR SEUSU_HASHCL LIKE '%[^0-9a-fA-F]%';
+GO
+
+-- 3. Opcion DEP: mantenimiento de departamentos
+INSERT INTO dbo.SEOPC_OPCION (SEOPC_CODIGO, SEOPC_NOMBRE, SEOPC_MODULO, SEOPC_OPERAC, SEOPC_DESCRI, SEOPC_ACTIVO, SESIS_CODIGO, SEEST_CODIGO)
+SELECT 'DEP', 'Departamentos', 'Personal', 'Mantenimiento',
+       'Consulta, registro, edicion y eliminacion de departamentos', 1,
+       (SELECT MIN(SESIS_CODIGO) FROM dbo.SESIS_SISTEM WHERE SESIS_ACTIVO = 1), 'A'
+WHERE NOT EXISTS (SELECT 1 FROM dbo.SEOPC_OPCION WHERE SEOPC_CODIGO = 'DEP');
+GO
+
+-- 4. Conceder DEP al perfil de la primera asignacion vigente (si nadie la tiene)
+INSERT INTO dbo.SEOXP_OPCPER (SEOXP_CODIGO, SEOXP_AMBITO, SEOXP_VIGENT, SEOXP_DESDE, SEOXP_HASTA, SEPER_CODIGO, SEOPC_CODIGO, SEUSU_CODIGO)
+SELECT TOP (1) 'OPL001', 'Mantenimiento de departamentos desde el login', 1, SYSDATETIME(), NULL,
+       up.SEPER_CODIGO, 'DEP', up.SEUSU_CODIGO
+FROM dbo.SEUXP_USUPER up
+WHERE up.SEUXP_VIGENT = 1 AND up.SEUXP_HASTA IS NULL
+  AND NOT EXISTS (SELECT 1 FROM dbo.SEOXP_OPCPER WHERE SEOPC_CODIGO = 'DEP')
+  AND NOT EXISTS (SELECT 1 FROM dbo.SEOXP_OPCPER WHERE SEOXP_CODIGO = 'OPL001')
+ORDER BY up.SEUXP_CODIGO;
+GO
+
+-- Consulta de verificacion
+SELECT u.SEUSU_USUARI, p.SEPER_NOMBRE, o.SEOPC_NOMBRE
+FROM dbo.SEUSU_USUARI u
+JOIN dbo.SEUXP_USUPER up ON up.SEUSU_CODIGO = u.SEUSU_CODIGO AND up.SEUXP_VIGENT = 1
+JOIN dbo.SEPER_PERFIL p ON p.SEPER_CODIGO = up.SEPER_CODIGO
+JOIN dbo.SEOXP_OPCPER op ON op.SEPER_CODIGO = p.SEPER_CODIGO AND op.SEOXP_VIGENT = 1
+JOIN dbo.SEOPC_OPCION o ON o.SEOPC_CODIGO = op.SEOPC_CODIGO;
+GO
