@@ -1,0 +1,9 @@
+## Link del repositorio en GitHub ##
+https://github.com/sdbenalcazar3/SIGH_DOTNET_SQL_GR03.git
+
+## Credenciales ##
+user: demo.sigh
+pass: Daniel2401
+
+user: luis.mora   // Usuario no admin
+pass: Sigh2026
