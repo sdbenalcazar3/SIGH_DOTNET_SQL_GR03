@@ -1,0 +1,16 @@
+## Link del repositorio en GitHub ##
+(pendiente: agregar aquí el enlace del repositorio del grupo)
+
+## Credenciales ##
+user: demo.sigh
+pass: Sigh2026
+
+user: luis.mora   // Usuario no admin
+pass: Sigh2026
+
+
+## Credenciales SQL Server ##
+Servidor: localhost
+Base de datos: SIGH_GR3
+Autenticación de Windows (Integrated Security=True), sin usuario ni contraseña
+(cadena de conexión "SighContexto" en Web.config)

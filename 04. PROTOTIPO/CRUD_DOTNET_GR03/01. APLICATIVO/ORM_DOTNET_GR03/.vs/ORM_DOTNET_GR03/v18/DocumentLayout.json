@@ -1,12 +1,37 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "F:\\CRUD_DOTNET_MONSTER_GR03\\01. APLICATIVO\\ORM_DOTNET_GR03\\",
-  "Documents": [],
+  "WorkspaceRootPath": "F:\\Archivos\\Documentos\\Semestre 3\\Programacion Web Avanzada\\dev\\SIGH_DOTNET_SQL_GR03\\04. PROTOTIPO\\CRUD_DOTNET_GR03\\01. APLICATIVO\\ORM_DOTNET_GR03\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{979779BA-A54F-4FEA-9507-0E43526D437D}|ORM_DOTNET_GR03\\ORM_DOTNET_GR03.csproj|f:\\archivos\\documentos\\semestre 3\\programacion web avanzada\\dev\\sigh_dotnet_sql_gr03\\04. prototipo\\crud_dotnet_gr03\\01. aplicativo\\orm_dotnet_gr03\\orm_dotnet_gr03\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{979779BA-A54F-4FEA-9507-0E43526D437D}|ORM_DOTNET_GR03\\ORM_DOTNET_GR03.csproj|solutionrelative:orm_dotnet_gr03\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 1,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Web.config",
+              "DocumentMoniker": "F:\\Archivos\\Documentos\\Semestre 3\\Programacion Web Avanzada\\dev\\SIGH_DOTNET_SQL_GR03\\04. PROTOTIPO\\CRUD_DOTNET_GR03\\01. APLICATIVO\\ORM_DOTNET_GR03\\ORM_DOTNET_GR03\\Web.config",
+              "RelativeDocumentMoniker": "ORM_DOTNET_GR03\\Web.config",
+              "ToolTip": "F:\\Archivos\\Documentos\\Semestre 3\\Programacion Web Avanzada\\dev\\SIGH_DOTNET_SQL_GR03\\04. PROTOTIPO\\CRUD_DOTNET_GR03\\01. APLICATIVO\\ORM_DOTNET_GR03\\ORM_DOTNET_GR03\\Web.config",
+              "RelativeToolTip": "ORM_DOTNET_GR03\\Web.config",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAAwAAACTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-11-13T13:47:03.876Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
